@@ -82,8 +82,9 @@ doublet_prop <- function(
 
   # --- Doublet status vector --------------------------------------------------
   droplet_type     <- object@meta.data[[doublet_col]]
-  is_singlet       <- droplet_type == singlet_value
-  is_known_doublet <- droplet_type == doublet_value
+  # Guard against NA values: treat NA entries as neither singlet nor doublet
+  is_singlet       <- !is.na(droplet_type) & droplet_type == singlet_value
+  is_known_doublet <- !is.na(droplet_type) & droplet_type == doublet_value
 
   # --- NN doublet proportions -------------------------------------------------
   # Use the neighbor graph as a binary adjacency matrix so the calculation
@@ -102,6 +103,7 @@ doublet_prop <- function(
   singlet_idx <- which(is_singlet)
 
   pvals <- vapply(singlet_idx, function(i) {
+    if (nn_total[i] == 0 || bg_p == 0) return(1)
     stats::binom.test(
       x           = nn_doublet_count[i],
       n           = nn_total[i],
