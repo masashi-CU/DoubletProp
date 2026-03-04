@@ -58,7 +58,7 @@ obj <- doublet_prop(
 | `singlet_value` | `"SNG"` | Value indicating a singlet in the doublet calls|
 | `doublet_value` | `"DBL"` | Value indicating a known doublet in the doublet calls |
 | `donor_col` | `"SNG.BEST.GUESS"` | Metadata column of donor IDs. labels for homotypic estimation |
-| `graph.name` | `"pca_snn"` | Name of neighbor graph to use |
+| `graph.name` | `"RNA_snn"` | Name of neighbor graph to use |
 
 ## Output columns
 
